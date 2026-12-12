@@ -52,7 +52,11 @@ export function HomeSigns({ sound }: { sound: boolean }) {
             <h3>近大高専 人生ゲーム</h3>
             <dl>
               <div>
-                <dt>企画・制作</dt>
+                <dt>企画</dt>
+                <dd>F・C班</dd>
+              </div>
+              <div>
+                <dt>制作</dt>
                 <dd>C班</dd>
               </div>
               <div>

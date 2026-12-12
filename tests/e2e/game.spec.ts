@@ -283,7 +283,8 @@ test('Home signs, source shortcut and unselectable game UI', async ({ page, cont
   await credits.click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText('Case Portman Audio')
-  await expect(dialog).toContainText('C班')
+  await expect(dialog.locator('dt', { hasText: /^企画$/ }).locator('+ dd')).toHaveText('F・C班')
+  await expect(dialog.locator('dt', { hasText: /^制作$/ }).locator('+ dd')).toHaveText('C班')
   await expect(dialog.getByRole('link', { name: '学校行事' })).toHaveAttribute(
     'href',
     'https://www.ktc.ac.jp/life/events/',
