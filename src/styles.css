@@ -604,7 +604,7 @@ dialog p {
   padding: 16px;
   border-radius: 20px;
 }
-.scene + .map-tools ~ .fallback {
+.playfield > .scene ~ .fallback {
   display: none;
 }
 .label-layer {
