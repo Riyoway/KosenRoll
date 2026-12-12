@@ -1,5 +1,6 @@
 import { exams, type ExamTopic, type Question } from '../content/exams'
 import { spaces } from '../content/spaces'
+import type { ExamDeck } from './exam-deck'
 import { adjust, bonus, passes } from './rules'
 import type { Command, Lesson } from './minigame'
 import type { Effect, Option, Player } from './types'
@@ -42,7 +43,7 @@ export type Stage =
 
 export type GameState = {
   lessons: Lesson[]
-  examRound: number
+  examDeck?: ExamDeck
   players: Player[]
   current: number
   stage: Stage
@@ -77,9 +78,9 @@ export function select(game: GameState, option: Option, target?: number): GameSt
     case 'fixed':
       return settle(game, option, result.effect, { target })
     case 'exam': {
-      const questions = exams[result.topic].questions
-      const index = (game.current + game.examRound) % questions.length
-      return { ...game, stage: { kind: 'exam', topic: result.topic, question: questions[index] } }
+      const { topic } = result
+      const question = game.examDeck?.[topic][game.current] ?? exams[topic].questions[game.current]
+      return { ...game, stage: { kind: 'exam', topic, question } }
     }
     case 'skill':
     case 'chance':

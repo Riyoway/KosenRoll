@@ -1,4 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { join, relative, sep } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -29,6 +31,24 @@ export default defineConfig({
   base: './',
   plugins: [
     react(),
+    {
+      name: 'offline-game',
+      apply: 'build',
+      writeBundle({ dir = 'dist' }) {
+        const script = readFileSync('src/app/sw.js', 'utf8')
+        const files = readdirSync(dir, { recursive: true, withFileTypes: true })
+          .filter((entry) => entry.isFile())
+          .map((entry) => relative(dir, join(entry.parentPath, entry.name)).split(sep).join('/'))
+          .filter((file) => !file.startsWith('.') && file !== 'sw.js' && !file.endsWith('.map'))
+          .sort()
+        const hash = createHash('sha256').update(script)
+        for (const file of files) hash.update(file).update(readFileSync(join(dir, file)))
+        writeFileSync(
+          join(dir, 'sw.js'),
+          `const version = ${JSON.stringify(hash.digest('hex'))}\nconst files = ${JSON.stringify(files)}\n${script}`,
+        )
+      },
+    },
     {
       name: 'third-party-notices',
       apply: 'build',

@@ -1,4 +1,5 @@
 import { dealLessons } from '../game/minigame'
+import { dealExams } from '../game/exam-deck'
 import { colors } from '../game/rules'
 import { Icon, Token, Art, Face } from './controls'
 import { Scene } from './Scene'
@@ -112,7 +113,13 @@ export function Welcome({ game, send, reduced }: ScreenProps) {
             <button
               type="button"
               className="primary"
-              onClick={() => send({ type: 'begin', lessons: dealLessons() })}
+              onClick={() =>
+                send({
+                  type: 'begin',
+                  lessons: dealLessons(),
+                  examDeck: dealExams(game.players.length, game.examDeck),
+                })
+              }
             >
               入学する <Icon name="next" />
             </button>

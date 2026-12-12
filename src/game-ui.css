@@ -31,6 +31,7 @@
   background-size: 300% 300%;
 }
 .sign {
+  --sign-art: url("./ui/hanging-sign.webp");
   --sign-size: 270px;
   display: flex;
   align-items: center;
@@ -44,7 +45,7 @@
   margin: 0 auto;
   color: #542909;
   font: 900 24px / 1.1 var(--round);
-  background: url("./ui/hanging-sign.webp") center / 100% 100% no-repeat;
+  background: var(--sign-art) center / 100% 100% no-repeat;
   text-shadow: 0 1px #ffe38a;
   filter: drop-shadow(0 3px 2px #80300525);
   transform-origin: 50% 0;

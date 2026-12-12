@@ -1,4 +1,5 @@
 import { active, arrive, draw, gradeExam, others, select, settle, tile, type GameState } from './events'
+import type { ExamDeck } from './exam-deck'
 import {
   duration,
   checkProgram,
@@ -14,7 +15,6 @@ import { destination, isDie, nextPlayer, passes, playersFor } from './rules'
 export function initial(count = 2): GameState {
   return {
     players: playersFor(count),
-    examRound: 0,
     lessons: dealLessons(() => 0),
     current: 0,
     turn: 0,
@@ -28,7 +28,7 @@ export function initial(count = 2): GameState {
 export type Action =
   | { type: 'count'; value: number }
   | { type: 'rules' | 'back' | 'sound' | 'quit' | 'next' }
-  | { type: 'begin'; lessons?: Lesson[] }
+  | { type: 'begin'; lessons?: Lesson[]; examDeck?: ExamDeck }
   | { type: 'repeat'; value: 2 | 3; now: number }
   | { type: 'reorder'; from: number; to: number; now: number }
   | { type: 'remove'; index: number; now: number }
@@ -56,7 +56,7 @@ export function reducer(game: GameState, action: Action): GameState {
         ...initial(game.players.length),
         sound: game.sound,
         turn: game.turn + 1,
-        examRound: game.examRound + 1,
+        examDeck: game.examDeck,
       }
     if (action.type !== 'resume') return game
     const paused = action.now - pausedAt
@@ -102,7 +102,12 @@ export function reducer(game: GameState, action: Action): GameState {
     case 'rules':
       if (action.type === 'back') return { ...game, stage: { kind: 'setup' } }
       if (action.type === 'begin')
-        return { ...game, lessons: action.lessons ?? game.lessons, stage: { kind: 'roll' } }
+        return {
+          ...game,
+          lessons: action.lessons ?? game.lessons,
+          examDeck: action.examDeck ?? game.examDeck,
+          stage: { kind: 'roll' },
+        }
       break
     case 'roll':
       if (action.type === 'roll')

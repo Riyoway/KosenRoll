@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { exams } from '../../src/content/exams'
 
 function button(page: Page, name: string | RegExp) {
   return page.getByRole('button', { name, exact: typeof name === 'string' })
@@ -155,6 +156,7 @@ for (const count of [2, 4]) {
       await context.setOffline(true)
       if (count === 2) await button(page, '効果音 ON').click()
       const challenges = new Set<string>()
+      const examsSeen = new Set<string>()
       for (const ID of [3, 4, 10, 12, 18, 24, 30, 34, 40, 45, 46]) {
         for (let n = 1; n <= count; n++) {
           const spin = button(page, '振る')
@@ -192,16 +194,23 @@ for (const count of [2, 4]) {
             if ([3, 10, 18, 24, 30, 34].includes(ID))
               await page.locator('.options button').last().click()
             if (ID === 4) {
-              const expected = ['7歩', '下', '115%', '黄'][n - 1]
               await expect(page.locator('.exam-program')).toBeVisible()
               await expect(button(page, '解答する')).toBeDisabled()
               await expect(button(page, '判定する')).toHaveCount(0)
-              const answers = page.locator('.answers input')
-              if (n === 1) await answers.first().check()
-              else await page.getByRole('radio', { name: expected, exact: true }).check()
+              const prompt = await page.locator('#exam-prompt').innerText()
+              const program = (await page.locator('.exam-program > div').allTextContents()).join('\n')
+              const question = exams.sequence.questions.find(
+                (question) => question.prompt === prompt && question.program.join('\n') === program,
+              )
+              if (!question) throw Error('Unknown exam question')
+              expect(examsSeen.has(program)).toBe(false)
+              examsSeen.add(program)
+              const desired =
+                n === 1 ? question.choices.find((choice) => choice !== question.answer) : question.answer
+              await page.getByRole('radio', { name: desired, exact: true }).check()
               await button(page, '解答する').click()
               await expect(page.locator('.exam-result h3')).toHaveText(n === 1 ? '不正解・補習' : '正解')
-              await expect(page.locator('.exam-result')).toContainText(expected)
+              await expect(page.locator('.exam-result')).toContainText(question.answer)
               await expect(page.locator('.exam-result .explanation')).not.toBeEmpty()
             }
             if ([3, 24, 40, 45].includes(ID)) await page.locator('.event button.primary').click()
@@ -255,12 +264,23 @@ test('Home signs, source shortcut and unselectable game UI', async ({ page, cont
   await expect(github).toHaveAttribute('href', repo)
   await expect(github).toHaveAttribute('target', '_blank')
   await expect(github).toHaveAttribute('rel', 'noopener noreferrer')
+  const credits = button(page, 'クレジット')
+  for (const sign of [credits, github]) {
+    await sign.hover()
+    await expect(sign).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    const rope = await sign.evaluate((node) => {
+      const style = getComputedStyle(node, '::before')
+      return { image: style.borderImageSource, top: style.top }
+    })
+    expect(rope.image).toContain('hanging-sign')
+    expect(Number.parseFloat(rope.top)).toBeLessThan(0)
+  }
   const opened: string[] = []
   await context.route(`${repo}**`, async (route) => {
     opened.push(route.request().url().split('#')[0])
     await route.fulfill({ status: 200, body: 'test' })
   })
-  await button(page, 'クレジット').click()
+  await credits.click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText('Case Portman Audio')
   await expect(dialog).toContainText('C班')

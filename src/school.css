@@ -16,6 +16,7 @@
 
 /* The guide boards share the rope and wood asset with the turn marker. */
 .home-signs {
+  --rope-extension: 16px;
   position: absolute;
   z-index: 3;
   top: 0;
@@ -23,7 +24,7 @@
   transform: translateX(-50%);
   gap: 12px;
 }
-.home-signs .sign {
+.home-signs :is(button, a).sign {
   flex: none;
   width: clamp(160px, 14vw, 204px);
   line-height: 1;
@@ -34,7 +35,18 @@
   border-radius: 12px;
   text-decoration: none;
   color: #562c06;
+  background: none;
   transition: transform var(--press) var(--ease-out);
+}
+/* Stretch only the rope above the plank, leaving the wood and label in place. */
+.home-signs .sign::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--rope-extension)) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  border: 0 solid transparent;
+  border-image: var(--sign-art) 25% 0 0 fill / calc(25% + var(--rope-extension) * 0.75) 0 0;
 }
 .home-signs a.sign {
   gap: 5px;
@@ -44,9 +56,6 @@
   width: 15px;
   height: 15px;
   flex: none;
-}
-.home-signs .sign:active {
-  transform: translateY(3px) scale(0.96);
 }
 .credits {
   font-size: 15px;
@@ -81,9 +90,8 @@
 .credits > a {
   min-height: 40px;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .home-signs .sign:hover:not(:disabled) {
-    background-color: transparent;
     transform: translateY(2px) rotate(-2deg);
   }
   .home-signs .sign:active:not(:disabled) {
@@ -100,6 +108,7 @@
 }
 @media (max-width: 800px) {
   .home-signs {
+    --rope-extension: 0px;
     position: relative;
     left: 0;
     transform: none;
@@ -132,6 +141,7 @@
 }
 @media (max-height: 510px) and (min-width: 560px) {
   .home-signs {
+    --rope-extension: 16px;
     position: absolute;
     top: 0;
     left: 50%;
