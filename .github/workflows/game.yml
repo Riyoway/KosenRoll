@@ -27,6 +27,15 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium firefox webkit
+      # Hosted Linux runners have no speakers. Let Firefox start its real Web
+      # Audio graph against a clocked virtual output, including offline tests.
+      - name: Prepare audio output for browser tests
+        run: |
+          sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils ffmpeg
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=game_test rate=48000
+          pactl set-default-sink game_test
+          pactl info
       - run: npm run e2e
       - name: Check that code is publicly accessible
         if: env.SOURCE_REVISION != ''
