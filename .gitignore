@@ -1,0 +1,9 @@
+/.ai/standards/
+/.ai/references/
+/.ai/checks/
+/node_modules/
+/dist/
+/test-results/
+/playwright-report/
+.env*
+*.log

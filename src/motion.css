@@ -1,0 +1,466 @@
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 160ms;
+}
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+header {
+  flex: none;
+}
+.welcome {
+  overflow: auto;
+  align-items: safe center;
+}
+.side > * {
+  flex-shrink: 0;
+}
+.diorama .scene {
+  mask-image:
+    linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
+.side {
+  overscroll-behavior: contain;
+}
+.panel.rules,
+.results {
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.results {
+  min-height: 0;
+}
+.playfield .year-bar,
+.year-label {
+  pointer-events: none;
+}
+button,
+.counts label {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.counts label:active {
+  box-shadow: 0 1px #d1e4f3;
+}
+.counts label:active {
+  box-shadow: 0 1px #d1e4f3;
+}
+button.primary:active:not(:disabled),
+button.danger:active:not(:disabled),
+.counts label:has(:checked):active {
+  box-shadow: 0 1px 0 #124888;
+  transform: translateY(4px) scale(0.965);
+}
+.options button,
+.command-buttons button,
+.actions button:not(.primary, .danger) {
+  box-shadow: 0 3px #dae8f3;
+}
+.options button:active:not(:disabled),
+.command-buttons button:active:not(:disabled),
+.actions button:active:not(.primary, .danger),
+.tool:active {
+  box-shadow: 0 1px #d1e4f3;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  button:hover:not(:active, :disabled) {
+    transform: translateY(-2px);
+  }
+  .start:hover svg,
+  .options button:hover:not(:disabled) svg {
+    transform: translateX(3px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .start svg,
+  .options svg {
+    transition: transform var(--press) var(--ease-out);
+  }
+  .title {
+    animation: title-in 290ms var(--ease-out) both;
+  }
+  .counts label:has(:checked) .tick {
+    animation: select-in 160ms var(--ease-out);
+  }
+  .pawns svg {
+    transition: transform 160ms var(--ease-out);
+  }
+  .counts label:has(:checked) .pawns svg {
+    transform: translateY(-2px);
+  }
+  .counts label:has(:checked) .pawns svg:nth-child(2) {
+    transition-delay: 45ms;
+  }
+  .counts label:has(:checked) .pawns svg:nth-child(3) {
+    transition-delay: 80ms;
+  }
+  .counts label:has(:checked) .pawns svg:nth-child(4) {
+    transition-delay: 115ms;
+  }
+  .welcome fieldset,
+  .start,
+  .rules,
+  .event,
+  .puzzle,
+  .results {
+    animation: arrive 240ms var(--ease-out) both;
+  }
+  .welcome fieldset {
+    animation-delay: 45ms;
+  }
+  .start {
+    animation-delay: 95ms;
+    animation-fill-mode: backwards;
+  }
+  .turn:not([hidden]) h2,
+  .turn:not([hidden]) p,
+  .turn:not([hidden]) .roll-area {
+    animation: arrive 210ms var(--ease-out) backwards;
+  }
+  .turn:not([hidden]) .roll-area {
+    animation-delay: 45ms;
+  }
+  .status-line {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+  .status-line.current .token,
+  .slots span[data-filled="true"] {
+    animation: select-in 160ms var(--ease-out);
+  }
+  .results li,
+  .diff strong,
+  .options button {
+    animation: arrive 180ms var(--ease-out) backwards;
+  }
+  :is(.results li, .options button, .diff div):nth-child(2) {
+    animation-delay: 40ms;
+  }
+  :is(.results li, .options button, .diff div):nth-child(3) {
+    animation-delay: 80ms;
+  }
+  :is(.results li, .options button):nth-child(4) {
+    animation-delay: 120ms;
+  }
+  dialog[open] {
+    animation: dialog-in 220ms var(--ease-out);
+  }
+  dialog[open]::backdrop {
+    animation: fade 200ms var(--ease-out);
+  }
+  .diorama,
+  .game .scene {
+    animation: fade 260ms var(--ease-out);
+  }
+  .cloud {
+    animation: drift 46s linear infinite;
+  }
+  .cloud.left {
+    animation-delay: -5s;
+    animation-duration: 55s;
+  }
+  .cloud.right {
+    animation-delay: -34s;
+    animation-duration: 39s;
+  }
+  .cloud.far {
+    animation-delay: -15s;
+    animation-duration: 33s;
+  }
+  .cloud.high {
+    animation-delay: -20s;
+    animation-duration: 62s;
+  }
+  .sky .cloud {
+    left: -26vw;
+    right: auto;
+  }
+  .sky::before {
+    animation: swell 14s ease-in-out infinite alternate;
+  }
+  .sky::after {
+    animation: swell 10s ease-in-out infinite alternate-reverse;
+  }
+  .paused .sky *,
+  .paused .sky::before,
+  .paused .sky::after {
+    animation-play-state: paused;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.98);
+  }
+}
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: translateY(12%) rotate(-8deg) scale(0.93);
+  }
+}
+@keyframes select-in {
+  from {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.11);
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+@keyframes drift {
+  from {
+    translate: 0 0;
+  }
+  50% {
+    translate: 79vw -1.6vh;
+  }
+  to {
+    translate: 158vw 0;
+  }
+}
+@keyframes swell {
+  from {
+    translate: -1.6vw 0;
+  }
+  to {
+    translate: 1.6vw -1.2vh;
+  }
+}
+
+@media (max-width: 860px) {
+  .side {
+    max-height: calc(100% - min(280px, 36dvh));
+    align-items: safe center;
+    padding: 6px 0 9px;
+  }
+  .in-puzzle .side {
+    max-height: 100%;
+  }
+  .app .game {
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 720px),
+  (min-aspect-ratio: 1 / 2) and (max-aspect-ratio: 9 / 10) and (max-width: 860px) {
+  .side {
+    align-items: stretch;
+    max-height: calc(100% - min(214px, 34dvh));
+  }
+  .is-event .side {
+    max-height: calc(100% - min(214px, 33dvh));
+  }
+  .in-puzzle .side {
+    max-height: 100%;
+  }
+  .welcome {
+    justify-content: safe center;
+    align-items: stretch;
+  }
+  .welcome .rules {
+    max-height: 100%;
+  }
+  .welcome.learning {
+    padding: 8px 0 14px;
+  }
+  .learning .rules {
+    padding: 15px 17px;
+  }
+  .rules h3 {
+    margin-top: 7px;
+  }
+  .rules .order {
+    margin: 7px 0;
+  }
+  .rules p {
+    font-size: 14px;
+    line-height: 1.58;
+  }
+  .rules small {
+    margin-top: 6px;
+  }
+  .rules .actions {
+    margin-top: 12px;
+  }
+  .game.viewing .side {
+    max-height: calc(100% - min(295px, 44dvh));
+  }
+  .game.viewing .playfield {
+    flex: 1;
+  }
+  .diorama {
+    min-height: 154px;
+  }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  .app .game {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(44vw, 360px);
+    padding-inline: 2vw;
+    gap: 2vw;
+  }
+  .app .game .playfield {
+    display: block;
+    min-height: 0;
+  }
+  .app .game .side {
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    gap: 10px;
+  }
+  .app .game .side > * {
+    flex: none;
+  }
+  .game .map-tools {
+    top: 6px;
+    gap: 6px;
+  }
+  .map-tools button {
+    padding: 5px 9px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .game .year-bar {
+    bottom: 4px;
+    left: 1vw;
+    max-width: 100%;
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .game .playfield .scene {
+    inset: -78px auto -70px -2vw;
+    width: 100vw;
+  }
+  .game .playfield .scene.overview {
+    width: 100vw;
+  }
+}
+.zoom-tools {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+  right: 0;
+  top: 6%;
+}
+.zoom-tools .tool {
+  width: 42px;
+  font-size: 23px;
+  padding: 0;
+  line-height: 1;
+}
+.playfield:not(:has(.scene)) .zoom-tools {
+  display: none;
+}
+@media (max-width: 860px) {
+  .zoom-tools {
+    top: 10px;
+  }
+  .zoom-tools .tool {
+    width: 36px;
+    font-size: 21px;
+  }
+}
+@media (max-height: 500px) {
+  .zoom-tools {
+    top: auto;
+    right: 4px;
+    bottom: 54px;
+    flex-direction: column;
+  }
+}
+.entry {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88%, 312px);
+  pointer-events: none;
+  animation: entry-flight 1.48s var(--ease-out) both;
+}
+.entry .sign {
+  font-size: 28px;
+}
+.entry .order {
+  justify-content: center;
+  gap: 12px;
+  margin-top: -2px;
+}
+.entry .order > div + div::before {
+  display: none;
+}
+@keyframes entry-flight {
+  from {
+    transform: translate(-50%, -40%) scale(0.95);
+    opacity: 0;
+  }
+  25%,
+  72% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -25%);
+    opacity: 0;
+  }
+}
+@media (max-width: 720px) {
+  .entry {
+    top: 8%;
+    width: 186px;
+  }
+  .entry .sign {
+    font-size: 20px;
+  }
+}
+.touch-guide {
+  display: none;
+}
+@media (pointer: coarse) {
+  .mouse-guide {
+    display: none;
+  }
+  .touch-guide {
+    display: inline;
+  }
+}
+@media (max-width: 380px) {
+  .map-tools {
+    gap: 4px;
+  }
+  .zoom-tools {
+    gap: 3px;
+  }
+  .app:not(.home) .zoom-tools .tool {
+    width: 32px;
+    padding: 0;
+  }
+}

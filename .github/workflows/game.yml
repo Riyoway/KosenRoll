@@ -1,0 +1,56 @@
+name: KosenRoll
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE_REVISION: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'Riyoway/KosenRoll' && github.sha || '' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run e2e
+      - name: Check that code is publicly accessible
+        if: env.SOURCE_REVISION != ''
+        run: |
+          for file in rules events minigame
+          do
+            curl --fail --silent --show-error "https://raw.githubusercontent.com/Riyoway/KosenRoll/$SOURCE_REVISION/src/game/$file.ts" | cmp - "src/game/$file.ts"
+          done
+      - uses: actions/upload-pages-artifact@v4
+        if: env.SOURCE_REVISION != ''
+        with:
+          path: dist
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'Riyoway/KosenRoll'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

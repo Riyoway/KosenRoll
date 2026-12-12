@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><title>KosenRoll</title>
+<g transform="rotate(-12 24 24)">
+<path fill="#1456c6" d="M3 15Q3 11 7 9L21 3Q24 2 27 3L41 9Q45 11 45 15V32Q45 36 41 38L27 45Q24 46 21 45L7 38Q3 36 3 32Z"/>
+<path fill="#238aff" d="M4 13L24 21V45L7 37Q3 35 3 32V16Z"/>
+<path fill="#5bbfff" d="M3.5 13Q4 10 7 9L21 3Q24 2 27 3L41 9Q44 10 44.5 13L24 22Z"/>
+<g fill="white"><ellipse cx="24" cy="12" rx="5" ry="2.8"/><ellipse cx="10" cy="22" rx="2.4" ry="2.9"/><ellipse cx="18" cy="35" rx="2.4" ry="2.9"/><ellipse cx="30" cy="35" rx="2.4" ry="2.9"/><ellipse cx="35" cy="28.5" rx="2.4" ry="2.9"/><ellipse cx="40" cy="22" rx="2.4" ry="2.9"/></g></g></svg>

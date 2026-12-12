@@ -1,0 +1,740 @@
+/* Paper sheets hung from the same timber as the island bridges. */
+:root {
+  --paper: #fffaf0;
+  --oak: #bd6b28;
+  --honey: #ffcb73;
+  --coffee: #66370d;
+  --coin: #ffbd26;
+}
+.face,
+.art {
+  display: inline-block;
+  flex: none;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background-image: url("./ui/classmates.webp");
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+}
+.face[data-player="2"] {
+  background-position: 100% 0;
+}
+.face[data-player="3"] {
+  background-position: 0 100%;
+}
+.face[data-player="4"] {
+  background-position: 100% 100%;
+}
+.art {
+  width: 52px;
+  background-image: url("./ui/school-items.webp");
+  background-size: 300% 300%;
+}
+.sign {
+  --sign-size: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  width: min(var(--sign-size), 100%);
+  min-height: 0;
+  aspect-ratio: 3;
+  padding: 7% 0 0;
+  margin: 0 auto;
+  color: #542909;
+  font: 900 24px / 1.1 var(--round);
+  background: url("./ui/hanging-sign.webp") center / 100% 100% no-repeat;
+  text-shadow: 0 1px #ffe38a;
+  filter: drop-shadow(0 3px 2px #80300525);
+  transform-origin: 50% 0;
+}
+.panel,
+.app dialog {
+  background: var(--paper);
+  border: 4px solid var(--honey);
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 2px var(--oak),
+    0 5px 0 1px #9f511d,
+    0 11px 12px #5d361923,
+    inset 0 0 0 3px white;
+}
+.panel .sign {
+  margin-top: -65px;
+}
+.game .event,
+.game .turn,
+.results,
+.welcome .rules {
+  margin-top: 45px;
+}
+.side {
+  padding-inline: 6px;
+  gap: 18px;
+}
+.side .panel {
+  width: 100%;
+}
+.panel.turn,
+.panel.event,
+.results,
+.panel.rules {
+  overflow: visible;
+}
+
+.panel .sign {
+  gap: 4px;
+}
+.turn .sign,
+.event .sign {
+  height: 88px;
+  aspect-ratio: auto;
+  padding: 20px 0 0;
+  font-size: 21px;
+}
+.event .sign {
+  width: min(225px, 100%);
+  height: 73px;
+  margin-top: -55px;
+  padding-top: 16px;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.turn p {
+  margin: 0;
+}
+.turn .roll-area button {
+  margin: 0;
+}
+.token,
+.piece-label {
+  --size: 32px;
+  width: var(--size);
+  height: var(--size);
+  min-width: var(--size);
+  border: 2px solid white;
+  box-shadow: 0 1px 3px #502d1755;
+}
+.token {
+  position: relative;
+  flex: none;
+}
+.pawns .face {
+  width: clamp(24px, 2.5vw, 34px);
+  filter: drop-shadow(0 1px 1px #51332233);
+}
+:is(.token, .piece-label) > .face {
+  position: absolute;
+  inset: -9% -6% -4%;
+  width: 112%;
+  border-radius: 43%;
+}
+:is(.token, .piece-label) > b {
+  position: absolute;
+  bottom: -4px;
+  right: -6px;
+  min-width: 17px;
+  height: 17px;
+  text-align: center;
+  border: 1.6px solid white;
+  border-radius: 50%;
+  background: inherit;
+  font: 900 11px / 14px var(--round);
+  box-shadow: 0 1px 2px #0002;
+}
+.piece-label {
+  --size: 37px;
+}
+.piece-label.compact {
+  --size: 22px;
+}
+.piece-label.compact .face,
+.list .token .face {
+  display: none;
+}
+.piece-label.compact b,
+.list .token b {
+  position: static;
+  display: inline;
+  box-shadow: none;
+  border: 0;
+  text-align: center;
+  height: auto;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1;
+}
+.overview .piece-label.compact {
+  --size: 17px;
+}
+.overview .piece-label.compact b {
+  font-size: 11px;
+}
+
+.eyeline .token {
+  --size: 30px;
+}
+.list .token {
+  --size: 20px;
+}
+.options .token {
+  margin-right: 6px;
+}
+.results .token {
+  margin-right: 5px;
+}
+.panel .status-line {
+  grid-template-columns: 1fr 1.45fr 0.83fr 0.83fr;
+  gap: 3px;
+}
+.status-line .token {
+  --size: 30px;
+  margin-right: 6px;
+}
+
+.order .token {
+  --size: 46px;
+}
+.panel .sign > .token {
+  margin-right: 6px;
+}
+.turn .sign .token {
+  --size: 36px;
+}
+.order > div {
+  position: relative;
+}
+.lesson .art {
+  width: 100%;
+  filter: drop-shadow(0 3px 2px #b4712324);
+}
+.results > .art {
+  align-self: center;
+  width: 66px;
+}
+.status-line.labels .art {
+  width: 20px;
+  vertical-align: middle;
+  margin-right: 2px;
+}
+.status-line.labels span {
+  white-space: nowrap;
+}
+.roster.panel {
+  background: #fffaf0;
+  border-color: #f8d59b;
+}
+.event h2,
+.puzzle h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.event h2 {
+  font-size: 22px;
+}
+.game .puzzle h2 .art {
+  width: 40px;
+}
+.panel .fact {
+  background: #fff1cc;
+  border: 1px solid #edce86;
+}
+.event .options button {
+  border-color: #ead6b8;
+  background-color: #fffef9;
+}
+
+.panel .actions button:not(.primary, .danger) {
+  background-color: #fffef9;
+}
+.options button:hover:not(:disabled) {
+  border-color: #71abe6;
+}
+.list > section > div,
+.panel .diff div,
+.panel li {
+  border-color: #e5d2b7;
+}
+.app .tool,
+.app:not(.home) .brand,
+.year-bar {
+  background: #fffdf5;
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 3px 0 #92b9cd,
+    0 4px 6px #20568119;
+}
+.tool[aria-pressed="true"] {
+  color: #0056cc;
+  background: #eef8ff;
+}
+.app .tool:active {
+  box-shadow: 0 1px 0 #92b9cd;
+}
+.counts label {
+  border: 3px solid #ffcf80;
+  background: #fffdf4;
+  box-shadow: 0 3px 0 1px #b36a33;
+}
+.counts .pawns {
+  height: auto;
+  min-height: 36px;
+  gap: 0;
+  pointer-events: none;
+}
+
+.pawns .face + .face {
+  margin-left: -6px;
+}
+.setup legend {
+  font-size: 20px;
+  margin-inline: auto;
+  text-align: center;
+}
+.setup legend::before,
+.setup legend::after {
+  content: "";
+  width: 42px;
+  height: 3px;
+  background: #91c9ec;
+  border-radius: 4px;
+}
+.setup legend::before {
+  margin-right: 7px;
+}
+.setup legend::after {
+  margin-left: 7px;
+}
+.welcome .rules {
+  position: relative;
+  padding: 0 23px 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 42px);
+  margin-bottom: 8px;
+}
+.rules .sign {
+  --sign-size: 295px;
+  margin: -61px auto 0;
+  padding: 20px 0 0;
+  flex: none;
+  font-size: 28px;
+}
+.rule-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 6px 2px;
+}
+.rule-body .order {
+  justify-content: center;
+  gap: 21px;
+  margin: 4px 0 10px;
+}
+
+.order > div + div::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  top: 17px;
+  left: -13px;
+  transform: rotate(45deg);
+  border-right: 2px solid var(--oak);
+  border-top: 2px solid var(--oak);
+}
+.rule-intro {
+  text-align: center;
+}
+.lesson {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1.5px dashed #d6b576;
+}
+
+.lesson h3 {
+  margin: 0 0 4px;
+  color: var(--coffee);
+  font-size: 19px;
+}
+.rule-intro {
+  margin-bottom: 13px;
+}
+.rule-body p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.rule-body small {
+  margin: 0;
+  line-height: 1.42;
+  font-size: 12px;
+}
+.rule-body small + small {
+  margin-top: 5px;
+}
+.welcome .rules .actions {
+  position: relative;
+  bottom: auto;
+  background: transparent;
+  margin-top: 9px;
+}
+.welcome .rules .actions::before {
+  display: none;
+}
+.results.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 66px);
+  margin-top: 57px;
+}
+.results .sign {
+  --sign-size: 338px;
+  height: 98px;
+  flex: none;
+  padding: 20px 0 0;
+  margin-top: -85px;
+}
+
+.results ol {
+  overflow: auto;
+  min-height: 0;
+  padding-right: 4px;
+}
+.results li.winner {
+  background: #ffedbe;
+}
+.results .wide {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel .sign {
+    animation: hanging 540ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .lesson .art,
+  .results > .art,
+  .event h2 .art {
+    animation: stamp 260ms var(--ease-out) 90ms backwards;
+  }
+  .counts label:has(:checked) .face {
+    animation: stamp 0.24s var(--ease-out);
+  }
+  .counts label:has(:checked) .face:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .counts label:has(:checked) .face:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .counts label:has(:checked) .face:nth-child(4) {
+    animation-delay: 135ms;
+  }
+  .order > div {
+    animation: stamp 0.26s var(--ease-out) both;
+  }
+  .order > div:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .order > div:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .order > div:nth-child(4) {
+    animation-delay: 0.18s;
+  }
+  .year-bar {
+    animation: arrive 0.18s var(--ease-out);
+  }
+}
+@keyframes hanging {
+  from {
+    opacity: 0.3;
+    transform: translateY(-22%) rotate(-5deg);
+  }
+  42% {
+    transform: translateY(1%) rotate(2.2deg);
+  }
+  76% {
+    transform: rotate(-0.8deg);
+  }
+  to {
+    transform: rotate(0);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translateY(18%) scale(0.92);
+  }
+  65% {
+    transform: translateY(-4%) scale(1.05);
+  }
+}
+@media (max-height: 800px) {
+  .rule-body .lesson {
+    padding: 9px 0;
+  }
+  .rule-body p {
+    font-size: 14px;
+  }
+  .turn .sign {
+    margin-top: -64px;
+  }
+  .side .roster {
+    padding-block: 8px;
+  }
+  .status-line {
+    padding-block: 4px;
+  }
+}
+@media (max-width: 860px) {
+  .game .side {
+    padding-inline: 4px;
+  }
+  .welcome .rules {
+    padding: 0 15px 11px;
+  }
+  .rules .sign {
+    width: min(245px, 99%);
+    height: 80px;
+    padding-top: 15px;
+    margin-top: -50px;
+    font-size: 24px;
+  }
+  .game .puzzle {
+    margin: auto;
+  }
+  .playfield .piece-label:not(.compact) {
+    --size: 29px;
+  }
+  .order .token {
+    --size: 38px;
+  }
+  .order > div + div::before {
+    top: 15px;
+  }
+  .rule-body .order {
+    gap: 17px;
+  }
+  .rule-body .lesson {
+    grid-template-columns: 64px 1fr;
+    gap: 10px;
+  }
+  .rule-body .lesson h3 {
+    font-size: 17px;
+    margin-top: 0;
+  }
+  .rule-body p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .pawns .face {
+    width: 24px;
+  }
+  .rule-body small {
+    font-size: 11px;
+  }
+  .game .side {
+    gap: 14px;
+  }
+  .side .event {
+    margin-top: 40px;
+  }
+  .event .sign {
+    margin-top: -57px;
+  }
+  .event h2 {
+    font-size: 19px;
+  }
+  .event .art {
+    width: 44px;
+  }
+}
+@media (max-width: 720px),
+  (min-aspect-ratio: 1 / 2) and (max-aspect-ratio: 9 / 10) and (max-width: 860px) {
+  .setup legend {
+    font-size: 17px;
+  }
+  .counts .pawns {
+    min-height: 28px;
+    margin-bottom: 3px;
+  }
+  .counts .face {
+    width: clamp(21px, 6.15vw, 32px);
+  }
+  .turn .sign {
+    width: calc(100% - 135px);
+    font-size: 16px;
+    min-width: 146px;
+    top: 0;
+    left: 12px;
+    margin-top: -22px;
+    height: 65px;
+    padding: 12px 0 0;
+  }
+  .turn .sign .token {
+    --size: 28px;
+  }
+  .turn .sign .token b {
+    font-size: 10px;
+  }
+  .game .turn {
+    margin-top: 21px;
+  }
+  .game .roll-area button {
+    margin-bottom: 5px;
+    width: calc(100% - 112px);
+  }
+  .game .wheel {
+    width: 101px;
+  }
+  .game .status-line {
+    font-size: 13px;
+    padding-block: 3px;
+  }
+  .status-line.labels .art {
+    width: 16px;
+  }
+  .roster .status-line .token {
+    --size: 25px;
+  }
+  .panel .status-line.labels {
+    font-size: 11px;
+  }
+  .results .sign {
+    font-size: 20px;
+    width: min(280px, 100%);
+    height: 88px;
+    margin-top: -68px;
+  }
+  .panel.results > .art {
+    width: 49px;
+  }
+  .game .roster {
+    padding: 6px;
+  }
+  .game .side {
+    padding-bottom: 12px;
+  }
+}
+@media (max-height: 690px) {
+  .rule-body .lesson {
+    padding: 8px 0;
+  }
+  .lesson .art {
+    max-width: 54px;
+  }
+  .rule-body .lesson {
+    grid-template-columns: 52px 1fr;
+  }
+  .rule-intro {
+    margin-bottom: 8px;
+  }
+  .rule-body .order {
+    margin: 2px 0 8px;
+  }
+  .rule-body .lesson h3 {
+    font-size: 16px;
+  }
+  .rule-body p {
+    font-size: 13px;
+  }
+  .rule-body .order .token {
+    --size: 33px;
+  }
+  .rule-body small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 399px) {
+  .turn .sign {
+    font-size: 14px;
+    left: 6px;
+    width: calc(100% - 122px);
+    gap: 1px;
+  }
+  .app:not(.home) .tool {
+    padding-inline: 7px;
+  }
+  .rule-body .lesson {
+    grid-template-columns: 46px 1fr;
+    gap: 8px;
+  }
+  .status-line.labels .art {
+    width: 14px;
+  }
+  .panel .actions button {
+    font-size: 15px;
+  }
+}
+.piece-label.together {
+  --size: 27px;
+}
+.playfield .piece-label.together b {
+  font-size: 10px;
+  min-width: 14px;
+  height: 14px;
+  line-height: 11px;
+}
+@media (max-width: 600px) {
+  .piece-label.together {
+    --size: 21px;
+  }
+}
+.zoom-tools button.tool {
+  font: 900 23px / 1 var(--round);
+}
+@media (max-height: 500px) and (min-width: 560px) and (max-width: 720px) {
+  .game .turn .sign {
+    width: calc(100% - 111px);
+    min-width: 134px;
+    font-size: clamp(12px, 2vw, 14px);
+    left: 6px;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .turn .sign .token {
+    --size: 23px;
+  }
+  .game .wheel {
+    width: 94px;
+  }
+  .game .roll-area button {
+    width: calc(100% - 104px);
+  }
+}
+@media (max-width: 460px) {
+  .app:not(.home) .zoom-tools button.tool {
+    font-size: 20px;
+  }
+}
+@media (max-height: 440px) and (min-width: 560px) and (max-width: 860px) {
+  .side .panel.turn {
+    padding-block: 9px;
+  }
+  .game .side .roster {
+    padding-block: 5px;
+  }
+  .app .game .status-line {
+    padding-block: 1px;
+  }
+  .game .roster .status-line .token {
+    --size: 22px;
+  }
+}
+@media (max-width: 720px) and (min-height: 501px) {
+  .game.viewing .playfield {
+    min-height: min(245px, 37dvh);
+  }
+  .game.viewing .side {
+    max-height: calc(100% - min(245px, 37dvh));
+  }
+  .game.viewing .year-bar {
+    bottom: 2px;
+    left: auto;
+    right: 0;
+  }
+}
